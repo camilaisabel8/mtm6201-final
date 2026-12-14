@@ -1,3 +1,14 @@
+/* Merge One was not loading correctly from Google Fonts, so I consulted
+researched to find a solution. I downloaded the font and used @font-face
+to load it directly from my fonts folder. I had top create a font folder 
+as part of the document structure. */
+@font-face {
+    font-family: "Merge One";
+    src: url("../fonts/merge-one.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
 /* I started by creating variables for the colors and fonts I used in my
 Figma design. This allows me to reuse the same styles throughout my three
 pages without having to repeat the color codes and font names.
@@ -50,7 +61,7 @@ nav, footer {
 }
 
 /************************************************
-                    MAIN STYLES
+                    DESKTOP HOME
  ************************************************/
 
 /* I used flexbox to position my logo on the left and my navigation links
@@ -102,3 +113,163 @@ to the active link to show the user which page they are currently on. */
     background-color: var(--terracotta);
     color: var(--black);
 }
+
+.home-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.hero {
+    position: relative;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hero-content {
+    position: absolute;
+    bottom: 8%;
+    left: 10%;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content h1 {
+    font-family: "Merge One", sans-serif;;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.hero-button {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+    border: 3px solid var(--white);
+    border-radius: 50px;
+    padding: 12px 25px;
+    transition: background-color 0.3s ease;
+}
+
+.hero-button:hover,
+.hero-button:focus-visible {
+    background-color: var(--white);
+    color: var(--brown);
+}
+
+/* I used CSS Grid to create three equal columns for my animal cards.
+Since my original images had different sizes, I used aspect-ratio
+and object-fit to make them look consistent without stretching them.
+I also reused my paw pattern as a repeating background. I wanted to give
+scale effect while hovering for the cards aso i added trasnsition properties  */
+.find-friend {
+    background-image: url("../images/paw-pattern.svg");
+    background-repeat: repeat;
+    background-size: 400px;
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.find-friend h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    margin-bottom: 50px;
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.animal-card {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 15px;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.animal-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.animal-card h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--brown);
+    letter-spacing: 3px;
+    margin: 20px 0 10px;
+}
+
+.animal-card:hover,
+.animal-card:focus-visible {
+    background-color: var(--border-color);
+    transform: scale(1.05);
+}
+
+/* I used flexbox to place the search label and the search bar next
+to each other. I used flex: 1 so the search bar can take up the
+remaining space and added a rounded border to match my Figma design. */
+.pet-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 80px auto 0;
+}
+
+.pet-search label {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--brown);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 50px;
+    padding: 8px 15px;
+    flex: 1;
+}
+
+.search-bar input {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    font-family: var(--font-nav);
+    font-size: 0.875rem;
+    color: var(--brown);
+}
+
+.search-bar button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.search-bar:focus-within {
+    border-color: var(--brown);
+}
+

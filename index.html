@@ -13,7 +13,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&family=Merge+One&family=Nerko+One&family=Rampart+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&family=Nerko+One&family=Rampart+One&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles/styles.css">
 </head>
@@ -23,7 +23,7 @@
     <!-- In other projects I started with the complete html and then 
      all the css styles. I wanted to work on both at the same time 
      in this project so I can make adjustments as I go. -->
-<header>
+<header class="home-header">
     <nav class="main-nav">
 
         <a href="index.html" class="logo">
@@ -44,7 +44,71 @@
     
 
     <main>
+        <section class="hero">
 
+            <picture>
+                <source media="(min-width: 1024px)"
+                        srcset="images/hero-large.jpg">
+
+                <img src="images/hero-small.jpg"
+                    alt="A happy couple lying on the grass with their dog">
+            </picture>
+
+            <div class="hero-content">
+
+                <h1>Together we find<br>Forever Homes</h1>
+
+                <a href="#happy-tales" class="hero-button">
+                    Happy Tales
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="find-friend">
+
+            <h2>Find your Best Friend</h2>
+
+            <div class="animal-grid">
+
+                <a href="#" class="animal-card">
+                    <img src="images/cat.jpg" alt="Grey cat with an orange background">
+                    <h3>Cats</h3>
+                </a>
+
+                <a href="adopt.html" class="animal-card">
+                    <img src="images/charlie-small.jpg" alt="Charlie the dog with an orange background">
+                    <h3>Dogs</h3>
+                </a>
+
+                <a href="#" class="animal-card">
+                    <img src="images/rabbit.jpg" alt="White rabbit with an orange background">
+                    <h3>Small Animals</h3>
+                </a>
+
+            </div>
+
+            <form class="pet-search" action="adopt.html" method="get">
+
+         <label for="pet-search">
+                Search for<br>Adoptable Pets
+            </label>
+
+            <div class="search-bar">
+
+                <input type="search" id="pet-search"
+                    name="search" placeholder="Search">
+
+                <button type="submit" aria-label="Search for pets">
+                    🔍
+                </button>
+
+            </div>
+
+</form>
+
+        </section>
     </main>
 
     <footer>
