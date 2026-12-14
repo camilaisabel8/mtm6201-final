@@ -273,11 +273,36 @@ remaining space and added a rounded border to match my Figma design. */
     border-color: var(--brown);
 }
 
+/* For this section, I wanted to recreate the playful layout from my Figma
+design (was harder than what I expected). I used CSS Grid to divide the section
+into two main columns,one for Latest News and the other one for Happy Tales.
 
-/* I used CSS Grid to divide this section into two columns.
-I gave more space to Latest News because it contains both
-an image and text. I also used two image sizes to optimize
-the image for different screens. */
+At first, the dog looked too small compared to the house, so I used
+transform: scale() to make it bigger without changing the grid layout.
+I also used transform-origin: bottom center to keep the dog aligned
+with the bottom of the house while increasing its size.
+
+I wanted the text to feel more dynamic, so I added scale and rotation
+effects on hover, with transitions to make the movements smoother.
+I also changed the font size and used relative positioning to move
+Volunteer and Workshops independently, since having both centered
+did not match my original design.
+
+For Happy Tales, I exported my house illustration as an SVG and
+used it as a background. I used relative and absolute positioning
+to place the title and the photo inside the house.
+
+One problem I encountered was that the house appeared below the dog
+instead of next to it. I checked my HTML structure and grid layout
+to make sure both elements were placed inside the same section.
+I also noticed a double orange border around the photo because
+my original SVG already included a border, so I removed the extra
+CSS border to fix it.
+
+I made several adjustments to the sizes, spacing and positions
+while comparing the website with my original Figma mockup.
+This helped me understand how positioning, Grid and transforms
+can work together without affecting the entire layout. */
 .news-section {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -286,6 +311,7 @@ the image for different screens. */
     margin: 0 auto;
     padding: 80px 5%;
     background-color: var(--white);
+    align-items: end;
 }
 
 .latest-news {
@@ -300,6 +326,9 @@ the image for different screens. */
     width: 100%;
     height: auto;
     display: block;
+    transform: scale(1.25);
+    transform-origin: bottom center;
+
 }
 
 .news-content {
@@ -313,11 +342,14 @@ the image for different screens. */
     font-size: 3rem;
     letter-spacing: 4px;
     margin-bottom: 75px;
+    position: relative;
+    top: -70px;
 }
 
 .news-title {
     display: inline-block;
     color: var(--brown);
+    font-size: 3 rem;
     text-decoration: none;
     transition: transform 0.3s ease, color 0.3s ease;
 }
@@ -327,11 +359,23 @@ the image for different screens. */
     width: fit-content;
     margin: 0 auto 60px;
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 2rem;
     letter-spacing: 3px;
     color: var(--terracotta);
     text-decoration: none;
+    position: relative;
     transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.volunteer {
+    left: 50px;
+    top: -20px;
+    margin-bottom: 90px;
+}
+
+.workshops {
+    left: -10px;
+    top: 20px;
 }
 
 .news-title:hover,
@@ -352,6 +396,7 @@ the image for different screens. */
 .news-content a:active {
     color: var(--black);
 }
+
 /* I wanted the Latest News title to look like it was coming out
 of the dog's megaphone when the user scrolls down the page.
 
@@ -380,7 +425,7 @@ users who prefer less movement on websites. */
 
     to {
         opacity: 1;
-        transform: translate(0, 0) scale(1);
+        transform: translate(0, 0) scale(1.2);
     }
 }
 
@@ -388,6 +433,69 @@ users who prefer less movement on websites. */
     .news-content h2 {
         animation: megaphone-news 3s ease-out both;
         animation-timeline: view();
-     animation-range: entry 0% cover 40%;
+        animation-range: entry 0% cover 40%;
     }
+}
+
+
+
+
+.happy-tales {
+    text-align: center;
+    align-self: end;
+}
+
+.happy-tales p {
+    font-family: var(--font-body);
+    color: var(--terracotta);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.happy-house {
+    background-image: url("../images/house.svg");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+}
+
+.happy-house h2 {
+    position: absolute;
+    top: 21%;
+    width: 100%;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    color: var(--white);
+}
+
+.happy-house picture {
+    position: absolute;
+    top: 32%;
+    bottom: 0%;
+    left: 21%;
+    right: 21%;
+    display: block;
+    padding: 10px;
+}
+
+.happy-house img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.happy-house img {
+    transition: transform 0.3s ease;
+}
+
+.happy-house:hover img {
+    transform: scale(1.03);
 }
