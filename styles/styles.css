@@ -273,3 +273,121 @@ remaining space and added a rounded border to match my Figma design. */
     border-color: var(--brown);
 }
 
+
+/* I used CSS Grid to divide this section into two columns.
+I gave more space to Latest News because it contains both
+an image and text. I also used two image sizes to optimize
+the image for different screens. */
+.news-section {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 5%;
+    background-color: var(--white);
+}
+
+.latest-news {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: 10px;
+    min-height: 550px;
+}
+
+.latest-news img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.news-content {
+    text-align: center;
+    align-self: start;
+    padding-top: 15px;
+}
+
+.news-content h2 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    letter-spacing: 4px;
+    margin-bottom: 75px;
+}
+
+.news-title {
+    display: inline-block;
+    color: var(--brown);
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.news-link {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 60px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--terracotta);
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.news-title:hover,
+.news-title:focus-visible {
+    transform: scale(1.08);
+}
+
+.volunteer:hover,
+.volunteer:focus-visible {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.workshops:hover,
+.workshops:focus-visible {
+    transform: rotate(8deg) scale(1.05);
+}
+
+.news-content a:active {
+    color: var(--black);
+}
+/* I wanted the Latest News title to look like it was coming out
+of the dog's megaphone when the user scrolls down the page.
+
+I consulted AI by asking how I could create a scroll animation
+using scale and position with only HTML and CSS, without JavaScript.
+
+I used keyframes to define the starting and ending points of
+the animation, similar to what I learned in After Effects.
+The text starts with a smaller scale, zero opacity and a position
+closer to the megaphone. It then moves to its original position,
+increases in size and becomes visible.
+
+I used animation-timeline: view() to connect the animation to
+the user's scroll. I also changed the animation range from 30%
+to 40% because the original animation felt a little too fast.
+
+I used @supports so the animation only works on browsers that
+support this CSS property, and prefers-reduced-motion to respect
+users who prefer less movement on websites. */
+
+@keyframes megaphone-news {
+    from {
+        opacity: 0;
+        transform: translate(-120px, 100px) scale(0.2);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+@supports (animation-timeline: view()) {
+    .news-content h2 {
+        animation: megaphone-news 3s ease-out both;
+        animation-timeline: view();
+     animation-range: entry 0% cover 40%;
+    }
+}
