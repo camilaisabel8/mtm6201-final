@@ -1,0 +1,104 @@
+/* I started by creating variables for the colors and fonts I used in my
+Figma design. This allows me to reuse the same styles throughout my three
+pages without having to repeat the color codes and font names.
+I also changed some of the Bootstrap variables to match my color palette.
+For the images, I used max-width and auto height so they can adjust
+to their containers without losing their original proportions.*/
+:root {
+    --white: #ffffff;
+    --brown: #584033;
+    --terracotta: #c98866;
+    --black: #1e1e1e;
+
+    --navbar-bg: rgba(214, 201, 194, 0.5);
+    --active-bg: rgba(233, 225, 223, 0.75);
+    --card-bg: #eae2e0;
+    --border-color: #d2c0b6;
+    --pet-info: #a13700;
+
+    --font-nav: "Manrope", sans-serif;
+    --font-body: "Merge One", sans-serif;
+    --font-heading: "Nerko One", cursive;
+    --font-display: "Rampart One", cursive;
+
+    --bs-primary: var(--brown);
+    --bs-primary-rgb: 88, 64, 51;
+    --bs-body-bg: var(--white);
+    --bs-body-color: var(--black);
+    --bs-body-font-family: var(--font-body);
+}
+
+body {
+    margin: 0;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--brown);
+}
+
+nav, footer {
+    font-family: var(--font-nav);
+}
+
+/************************************************
+                    MAIN STYLES
+ ************************************************/
+
+/* I used flexbox to position my logo on the left and my navigation links
+on the right. I changed the width of the logo because the original SVG
+was displaying too large. I also added a different background color
+to the active link to show the user which page they are currently on. */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--navbar-bg);
+    border-radius: 25px;
+    padding: 15px 25px;
+    margin: 20px;
+}
+
+.logo img {
+    width: 140px;
+    height: auto;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.nav-links a[aria-current="page"] {
+    background-color: var(--active-bg);
+    color: var(--brown);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    background-color: var(--terracotta);
+    color: var(--black);
+}
