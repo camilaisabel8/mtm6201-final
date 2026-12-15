@@ -21,8 +21,8 @@ to their containers without losing their original proportions.*/
     --terracotta: #c98866;
     --black: #1e1e1e;
 
-    --navbar-bg: rgba(214, 201, 194, 0.5);
-    --active-bg: rgba(233, 225, 223, 0.75);
+    --navbar-bg: rgba(214, 201, 194, 0.221);
+    --active-bg: rgba(233, 225, 223, 0.354);
     --card-bg: #eae2e0;
     --border-color: #d2c0b6;
     --pet-info: #a13700;
@@ -105,7 +105,7 @@ to the active link to show the user which page they are currently on. */
 
 .nav-links a[aria-current="page"] {
     background-color: var(--active-bg);
-    color: var(--brown);
+    color: var(--white);
 }
 
 .nav-links a:hover,
@@ -498,4 +498,180 @@ users who prefer less movement on websites. */
 
 .happy-house:hover img {
     transform: scale(1.03);
+}
+
+/* For this section I used CSS Grid to create three equal columns,
+placing the About Us and Support Us buttons on each side and my mini
+logo in the center.
+I adjusted the bottom margin of the logo to position it slightly
+higher than the buttons, following my original Figma design.
+
+I created a reusable class called main-button because I have similar
+buttons throughout my three pages. This will help me maintain a consistent 
+design and apply it easily in other pages without repeating the same styles.
+
+I also reused the scale and color change on hover to keep the
+interactions consistent with the rest of my website. */
+.mission-section {
+    text-align: center;
+    padding: 80px 5% 120px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mission-section h2 {
+    font-family: var(--font-body);
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: var(--brown);
+    margin-bottom: 40px;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: end;
+    gap: 30px;
+}
+
+.mission-item p {
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.mini-logo {
+    width: 110px;
+    justify-self: center;
+    margin-bottom: 65px;
+}
+
+.main-button {
+    display: inline-block;
+    background-color: var(--brown);
+    color: var(--white);
+    border: 4px solid var(--terracotta);
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.main-button:hover,
+.main-button:focus-visible {
+    background-color: var(--terracotta);
+    color: var(--black);
+    transform: scale(1.05);
+}
+
+.main-button:active {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+/* For the footer, I combined Flexbox and CSS Grid to recreate
+the layout from my Figma design. I used Flexbox to position
+the logo, slogan, copyright and social media icons, while
+using Grid to organize the information into four columns.
+
+At first, my footer looked too close to the edges and some
+of the styles were not being applied correctly. I realized
+that the class name in my HTML did not match the one in my CSS.
+After correcting the class, the spacing and sizes looked
+the way I originally intended, without having to change
+much of my CSS.
+
+I also exported my social media icons as SVG files so they
+can maintain their quality at different screen sizes.
+I added a small scale animation on hover to keep the
+interactions consistent with the rest of my website.
+
+I wanted to keep the footer simple and reusable since I
+will be using the same structure on all three pages. */
+.site-footer {
+    border-top: 1px solid var(--card-bg);
+    padding: 40px 5% 25px;
+    font-family: var(--font-nav);
+    color: var(--black);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.footer-logo {
+    width: 200px;
+}
+
+.footer-top p {
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin-bottom: 40px;
+}
+
+.footer-grid h3 {
+    font-family: var(--font-nav);
+    font-weight: 800;
+    font-size: 0.875rem;
+    color: var(--black);
+    margin-bottom: 15px;
+}
+
+.footer-grid ul {
+    padding-left: 15px;
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+.site-footer a {
+    color: var(--black);
+    text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: var(--pet-info);
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.social-links img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.social-links a:hover img,
+.social-links a:focus-visible img {
+    transform: scale(1.15);
 }
