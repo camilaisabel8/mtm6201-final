@@ -675,3 +675,235 @@ will be using the same structure on all three pages. */
 .social-links a:focus-visible img {
     transform: scale(1.15);
 }
+
+/************************************************
+                    DESKTOP ADOPT
+ ************************************************/
+ /* I reused my Home navigation styles to avoid repeating code.
+I created the inner-header class to give the Adopt navbar a solid
+brown background instead of a transparent one. I had to adjust
+the active link color to keep the text white and add a separate
+hover rule because the active state was overriding the orange
+hover effect. */
+.inner-header .main-nav {
+    background-color: var(--brown);
+}
+
+.inner-header .nav-links a {
+    color: var(--white);
+}
+
+.inner-header .nav-links a[aria-current="page"] {
+    background-color: var(--active-bg);
+    color: var(--white);
+}
+.inner-header .nav-links a:hover,
+.inner-header .nav-links a:focus-visible,
+.inner-header .nav-links a:active {
+    background-color: var(--terracotta);
+    color: var(--white);
+}
+
+/* I used CSS Grid to create two equal columns for the featured dogs.
+I used aspect-ratio and object-fit to keep the images consistent
+without stretching them. I created reusable classes for the cards,
+pet information and descriptions to use again with the other dogs.
+At first, the hover animation only worked on Charlie because I was
+targeting anchor elements, so I changed the selector to apply the
+animation to all cards using the dog-card class. */
+.featured-dogs {
+    background-image: url("../images/paw-pattern.svg");
+    background-repeat: repeat;
+    background-size: 400px;
+    padding: 30px 5% 60px;
+}
+
+.featured-dogs h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.dog-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 15px;
+    text-decoration: none;
+    color: var(--black);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.dog-card img {
+    width: 100%;
+    aspect-ratio: 11 / 10;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.dog-card h2, .dog-card h3 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    text-align: center;
+    margin: 15px 0 8px;
+}
+
+.pet-info {
+    font-family: var(--font-body);
+    color: var(--pet-info);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.pet-description {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.dog-card:hover,
+.dog-card:focus-visible {
+    transform: scale(1.05);
+    background-color: var(--border-color);
+    color: var(--black);
+}
+
+/* I reused the search bar styles from my homepage to maintain
+consistency and avoid repeating CSS. I reduced the top margin
+to match the spacing in my Adopt mockup. */
+.featured-dogs .pet-search {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* I reused the three-column grid from my homepage and the
+card styles from Featured Dogs. I only adjusted the spacing
+and image aspect ratio to match this section of my Figma design.
+This also allowed me to reuse the existing hover animation
+without writing it again for each card. */
+.other-dogs {
+    padding: 20px 5% 60px;
+}
+
+.other-dogs h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.other-dogs .animal-grid {
+    gap: 40px;
+}
+
+.other-dogs .dog-card img {
+    aspect-ratio: 3 / 4;
+}
+
+/* I reused my mission section and dog image from the homepage
+to keep the design consistent across both pages. I used Grid
+to position the dog next to the mission section and made the
+heading span both columns. I adjusted the button and text
+sizes because this section has less available space than
+the original version on my homepage. */
+.browse-buttons {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.browse-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--border-color);
+    color: var(--brown);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 50px;
+    padding: 15px 35px;
+    width: 280px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.browse-button:hover,
+.browse-button:focus-visible {
+    background-color: var(--terracotta);
+    color: var(--black);
+    transform: scale(1.05);
+}
+.adopt-next {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: end;
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.adopt-next-heading {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.adopt-next-heading h2 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.next-button {
+    border: 3px solid var(--terracotta);
+    width: auto;
+}
+
+.adopt-next picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scale(1.25);
+    transform-origin: bottom left;
+}
+
+.adopt-mission {
+    padding: 40px 0 60px;
+    width: 100%;
+}
+
+.adopt-mission h2 {
+    font-size: 1.5rem;
+}
+
+.adopt-mission .main-button {
+    font-size: 1rem;
+    padding: 10px 20px;
+    letter-spacing: 2px;
+}
+
+.adopt-mission .mission-item p {
+    font-size: 0.9rem;
+}
+
+.adopt-mission .mini-logo {
+    width: 85px;
+}
