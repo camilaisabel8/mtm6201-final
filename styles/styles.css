@@ -907,3 +907,251 @@ the original version on my homepage. */
 .adopt-mission .mini-logo {
     width: 85px;
 }
+
+
+/************************************************
+                    DESKTOP CHARLIE 
+ ************************************************/
+
+.inner-header .nav-links a[aria-current="page"],
+.inner-header .nav-links a.active-section {
+    background-color: var(--active-bg);
+    color: var(--white);
+}
+.inner-header .nav-links a:hover,
+.inner-header .nav-links a:focus-visible,
+.inner-header .nav-links a:active {
+    background-color: var(--terracotta);
+    color: var(--white);
+}
+
+/* I used CSS Grid to create two columns for Charlie's photo
+and his introduction. I used figure and figcaption to group
+the image with its title. I also reused my responsive images
+and decorative paw background from previous sections.
+I made the important information span both columns so it
+would appear centered below the introduction. */
+.profile-intro {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+.profile-photo {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 20px;
+    margin: 0;
+}
+
+.profile-photo img {
+    width: 100%;
+    aspect-ratio: 11 / 10;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.profile-photo h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 4px;
+    text-align: center;
+    margin: 20px 0 10px;
+}
+
+.profile-description {
+    background-image: url("../images/big-paw-background.svg");
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: 220px;
+    padding: 20px;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+.important-info {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.important-info h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.important-info p {
+    color: var(--brown);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+
+/* I created two columns with slightly different widths to give
+more space to Charlie's media card and adoption buttons.
+I used a smaller grid for the information about dogs and cats,
+and last-child to position the second paragraph slightly lower,
+following my Figma design.
+
+I reused my button classes to maintain the same colors,
+borders and hover animations without repeating CSS.
+I also connected the Back to Dogs button to my Adopt page. */
+.charlie-story {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 5% 60px;
+}
+
+.story-content,
+.story-details {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+.story-content p {
+    margin-bottom: 25px;
+}
+
+.story-notes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    background-image: url("../images/big-paw-background.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    min-height: 200px;
+}
+
+.story-notes p {
+    margin: 0;
+}
+
+.story-notes p:last-child {
+    margin-top: 70px;
+}
+
+.story-photo img {
+    aspect-ratio: 4 / 3;
+}
+
+.story-photo h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 4px;
+    text-align: center;
+    margin: 20px 0 10px;
+}
+
+.story-details {
+    text-align: center;
+}
+
+.story-details > p {
+    margin: 25px 0;
+}
+
+.story-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.story-paw {
+    font-size: 2.5rem;
+}
+
+.story-actions .browse-button {
+    width: auto;
+    border: 3px solid var(--terracotta);
+}
+
+
+/* I reused the mission grid and existing button classes to keep
+the adoption options consistent with the other pages.
+I adjusted the spacing and button sizes to match my Pet Profile
+mockup without changing the original styles.
+
+For the donation section, I reused my decorative paw background
+and added a scale and color transition on hover to maintain
+the playful interactions throughout my website. */
+.adoption-options {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.adoption-options h2 {
+    font-family: var(--font-display);
+    color: var(--terracotta);
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+.adoption-primary {
+    margin-bottom: 40px;
+}
+
+.adoption-primary p {
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.profile-mission .browse-button {
+    width: auto;
+    border: 3px solid var(--terracotta);
+    padding: 12px 30px;
+}
+
+.profile-mission .mini-logo {
+    width: 95px;
+    margin-bottom: 35px;
+}
+
+.donate-section {
+    text-align: center;
+    background-image: url("../images/big-paw-background.svg");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 220px;
+    padding: 30px 5% 70px;
+}
+
+.donate-section h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    margin-bottom: 60px;
+}
+
+.donate-link {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    color: var(--pet-info);
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.donate-link:hover,
+.donate-link:focus-visible {
+    transform: scale(1.1);
+    color: var(--brown);
+}
