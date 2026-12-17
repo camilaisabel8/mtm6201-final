@@ -1,7 +1,6 @@
-/* Merge One was not loading correctly from Google Fonts, so I consulted
-researched to find a solution. I downloaded the font and used @font-face
-to load it directly from my fonts folder. I had top create a font folder 
-as part of the document structure. */
+/* Merge One was not loading correctly from Google Fonts, so I looked for a solution.
+I downloaded the font and used @font-face to load it directly from my fonts folder.
+I had to create a font folder as part of the document structure. */
 @font-face {
     font-family: "Merge One";
     src: url("../fonts/merge-one.ttf") format("truetype");
@@ -114,6 +113,8 @@ to the active link to show the user which page they are currently on. */
     color: var(--black);
 }
 
+/* The home header sits above the picture instead of taking up its own row.
+The hero is relative so its text can be positioned inside it. */
 .home-header {
     position: absolute;
     top: 0;
@@ -141,7 +142,7 @@ to the active link to show the user which page they are currently on. */
 }
 
 .hero-content h1 {
-    font-family: "Merge One", sans-serif;;
+    font-family: "Merge One", sans-serif;
     font-size: 2rem;
     font-weight: 400;
     letter-spacing: 4px;
@@ -349,7 +350,6 @@ can work together without affecting the entire layout. */
 .news-title {
     display: inline-block;
     color: var(--brown);
-    font-size: 3 rem;
     text-decoration: none;
     transition: transform 0.3s ease, color 0.3s ease;
 }
@@ -440,6 +440,8 @@ users who prefer less movement on websites. */
 
 
 
+/* The house is an SVG background. The title and picture use percentages
+inside the relative house container to keep the same placement when it resizes. */
 .happy-tales {
     text-align: center;
     align-self: end;
@@ -820,6 +822,8 @@ to position the dog next to the mission section and made the
 heading span both columns. I adjusted the button and text
 sizes because this section has less available space than
 the original version on my homepage. */
+/* Flexbox also centers the text inside the browse buttons when one label
+wraps onto two lines and the other does not. */
 .browse-buttons {
     display: flex;
     justify-content: space-between;
@@ -913,6 +917,8 @@ the original version on my homepage. */
                     DESKTOP CHARLIE 
  ************************************************/
 
+/* The profile belongs to the Adopt section, but it is a different page.
+The active-section class keeps Adopt highlighted without calling it the current page. */
 .inner-header .nav-links a[aria-current="page"],
 .inner-header .nav-links a.active-section {
     background-color: var(--active-bg);
@@ -1182,6 +1188,8 @@ navigation and the mobile menu on smaller screens. */
     display: none;
 }
 
+/* The open attribute comes from the details element itself. It switches
+the hamburger icon to the X using CSS instead of JavaScript. */
 .mobile-menu[open] .menu-icon {
     display: none;
 }
@@ -1833,6 +1841,8 @@ to make better use of the available space on mobile. */
     justify-content: center;
 }
 
+/* On mobile the dog is below the heading, so the title starts in the
+center and moves vertically instead of coming from the left. */
 @keyframes megaphone-news-mobile {
     from {
         opacity: 0;
@@ -1856,9 +1866,9 @@ to make better use of the available space on mobile. */
 /************************************************
               MOBILE ADOPT
  ************************************************/
- /* I changed the featured dogs to one column and kept two
-columns for the smaller cards to make better use of the mobile
-screen without making the page unnecessarily long. */
+ /* Both groups of dog cards use one column on mobile.
+The featured cards are wider, while the other dogs have a smaller
+maximum width to keep the photos from taking up too much space. */
 .featured-dogs {
     padding: 25px 5% 40px;
     background-size: 250px;
@@ -2040,6 +2050,8 @@ to adjust typography and spacing and prevent overflow. */
 
 }
 
+/* Bootstrap hides the skip link until it receives keyboard focus.
+These styles make it visible above the header when the user tabs to it. */
 .skip-link {
     position: absolute;
     top: 0;
@@ -2048,4 +2060,12 @@ to adjust typography and spacing and prevent overflow. */
     background-color: var(--brown);
     color: var(--white);
     padding: 12px 20px;
+}
+
+/* The scroll animation is decorative, so the title stays visible
+when a user has reduced motion enabled. */
+@media (prefers-reduced-motion: reduce) {
+    .news-content h2 {
+        animation: none;
+    }
 }

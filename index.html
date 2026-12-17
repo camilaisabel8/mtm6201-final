@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Pawsitive Futures | Home</title>
     <!-- I started by connecting Bootstrap, my Google Fonts and my own CSS file.
-    I placed my CSS file after Bootstrap so I can customize the default styles
-    and make them match my Figma design. I also added the viewport meta tag
-    to make sure my website adapts to different screen sizes. -->
+         I placed my CSS file after Bootstrap so I can customize the default styles
+         and make them match my Figma design. I also added the viewport meta tag
+         to make sure my website adapts to different screen sizes. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,269 +16,247 @@
 
     <link rel="stylesheet" href="styles/styles.css">
 </head>
-
 <body>
+    <!-- The skip link is the first link in the body. The matching ID on main
+         lets keyboard users go straight to the content. -->
+    <a href="#main-content" class="skip-link visually-hidden-focusable">
+        Skip to main content
+    </a>
+    <!-- In other projects I started with the complete html and then
+         all the css styles. I wanted to work on both at the same time
+         in this project so I can make adjustments as I go. -->
 
-    <!-- In other projects I started with the complete html and then 
-     all the css styles. I wanted to work on both at the same time 
-     in this project so I can make adjustments as I go. -->
-<header class="home-header">
-    <nav class="main-nav">
+    <!-- The home-header class lets the navigation sit on top of the hero.
+         The logo links back to the homepage. aria-current tells the browser and screen readers which page is open. -->
+    <header class="home-header">
+        <nav class="main-nav">
+            <a href="index.html" class="logo">
+                <img src="images/logo-white.svg" alt="Pawsitive Futures">
+            </a>
 
-        <a href="index.html" class="logo">
-            <img src="images/logo-white.svg" alt="Pawsitive Futures">
-        </a>
+            <ul class="nav-links">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="#footer-about">About Us</a></li>
+                <li><a href="adopt.html">Adopt</a></li>
+                <li><a href="#footer-involved">Get Involved</a></li>
+                <li><a href="#">Resources</a></li>
+                <li><a href="index.html#happy-tales">News &amp; Stories</a></li>
+            </ul>
 
-        <ul class="nav-links">
-            <li><a href="index.html" aria-current="page">Home</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="adopt.html">Adopt</a></li>
-            <li><a href="#">Get Involved</a></li>
-            <li><a href="#">Resources</a></li>
-            <li><a href="#">News &amp; Stories</a></li>
-        </ul>
-        
-        
-        
-        
-        
-        <details class="mobile-menu">
-        <summary>
-            <span class="visually-hidden">Menu</span>
-            <span class="menu-icon" aria-hidden="true">☰</span>
-            <span class="close-icon" aria-hidden="true">✕</span>
-        </summary>
+            <!-- Details and summary open and close the menu without JavaScript.
+                I prompted AI:  Which property should I use to create a 
+                hamburger menu that is accessible to screen readers and works
+                without JavaScript? And decided to implement this option for 
+                my project.
+                 The text Menu is available to screen readers, while the two
+                 decorative icons are hidden from them. CSS switches the menu
+                 and the regular list depending on the screen width. -->
+            <details class="mobile-menu">
+                <summary>
+                    <span class="visually-hidden">Menu</span>
+                    <span class="menu-icon" aria-hidden="true">☰</span>
+                    <span class="close-icon" aria-hidden="true">✕</span>
+                </summary>
 
-        <ul class="mobile-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#footer-about">About Us</a></li>
-            <li><a href="adopt.html">Adopt</a></li>
-            <li><a href="#footer-involved">Get Involved</a></li>
-            <li><a href="#">Resources</a></li>
-            <li><a href="index.html#happy-tales">News &amp; Stories</a></li>
-        </ul>
+                <ul class="mobile-links">
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="#footer-about">About Us</a></li>
+                    <li><a href="adopt.html">Adopt</a></li>
+                    <li><a href="#footer-involved">Get Involved</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="index.html#happy-tales">News &amp; Stories</a></li>
+                </ul>
+            </details>
+        </nav>
+    </header>
 
-</details>
-    </nav>
-</header>
-    
+    <main id="main-content" tabindex="-1">
 
-    <main>
+        <!-- Picture lets the browser use the larger hero on desktop and the
+             smaller file on other screens. The text stays in HTML so it
+             can be read and resized separately from the photo. -->
         <section class="hero">
-
             <picture>
                 <source media="(min-width: 1024px)"
                         srcset="images/hero-large.jpg">
-
                 <img src="images/hero-small.jpg"
-                    alt="A happy couple lying on the grass with their dog">
+                     alt="A happy couple lying on the grass with their dog">
             </picture>
 
             <div class="hero-content">
-
                 <h1>Together we find<br>Forever Homes</h1>
-
                 <a href="#happy-tales" class="hero-button">
                     Happy Tales
                 </a>
-
             </div>
-
         </section>
 
+        <!-- All three cards share a class, so their size and hover styles
+             can be changed together. Dogs links to the Adopt page; the
+             other animal categories are placeholders in this project. -->
         <section class="find-friend" id="find-friend">
-
             <h2>Find your Best Friend</h2>
-
             <div class="animal-grid">
-
                 <a href="#" class="animal-card">
                     <img src="images/cat.jpg" alt="Grey cat with an orange background">
                     <h3>Cats</h3>
                 </a>
-
                 <a href="adopt.html" class="animal-card">
                     <img src="images/charlie-small.jpg" alt="Charlie the dog with an orange background">
                     <h3>Dogs</h3>
                 </a>
-
                 <a href="#" class="animal-card">
                     <img src="images/rabbit.jpg" alt="White rabbit with an orange background">
                     <h3>Small Animals</h3>
                 </a>
-
             </div>
 
+            <!-- This form uses a label connected to the input and an accessible
+                 name for the icon button. It opens Adopt but does not filter
+                 the dogs, since this is a static three-page website. -->
             <form class="pet-search" action="adopt.html" method="get">
-
-         <label for="pet-search">
-                Search for<br>Adoptable Pets
-            </label>
-
-            <div class="search-bar">
-
-                <input type="search" id="pet-search"
-                    name="search" placeholder="Search">
-
-                <button type="submit" aria-label="Search for pets">
-                    🔍
-                </button>
-
-            </div>
-
+                <label for="pet-search">
+                    Search for<br>Adoptable Pets
+                </label>
+                <div class="search-bar">
+                    <input type="search" id="pet-search"
+                           name="search" placeholder="Search">
+                    <button type="submit" aria-label="Search for pets">
+                        🔍
+                    </button>
+                </div>
             </form>
 
         </section>
 
-    <section class="news-section">
+        <!-- Latest News and Happy Tales are separate containers inside the
+             same section. This makes it possible to arrange them side by
+             side on desktop and one below the other on mobile. -->
+        <section class="news-section">
+            <div class="latest-news">
+                <picture>
+                    <source media="(min-width: 1024px)"
+                            srcset="images/dog-megaphone-large.png">
+                    <img src="images/dog-megaphone-small.png"
+                         alt="A dog holding a megaphone">
+                </picture>
+                <!-- The heading and the two links have separate classes so
+                     CSS can position and animate them independently. -->
+                <div class="news-content">
+                    <h2>
+                        <a href="#" class="news-title">Latest<br>News</a>
+                    </h2>
+                    <a href="#" class="news-link volunteer">Volunteer</a>
+                    <a href="#" class="news-link workshops">Workshops</a>
+                </div>
+            </div>
 
-    <div class="latest-news">
+            <!-- The house is a CSS background, while the title and photo
+                 remain separate HTML elements. The ID is used by the hero button. -->
+            <div class="happy-tales" id="happy-tales">
+                <p>Check out our most<br>recent</p>
+                <div class="happy-house">
+                    <h2>Happy Tales</h2>
+                    <picture>
+                        <source media="(min-width: 1024px)"
+                                srcset="images/happy-tales-large.jpg">
+                        <img src="images/happy-tales-small.jpg"
+                             alt="A woman hugging her adopted dog">
+                    </picture>
+                </div>
+            </div>
+        </section>
 
-        <picture>
-            <source media="(min-width: 1024px)"
-                    srcset="images/dog-megaphone-large.png">
+        <!-- The mission buttons reuse the main-button and mission-grid classes.
+             The links go to the matching footer sections, and the small logo
+             is decorative, so its alt text can stay empty. -->
+        <section class="mission-section">
+            <h2>Together we find<br>Forever Homes</h2>
+            <div class="mission-grid">
+                <div class="mission-item">
+                    <p>Learn more about<br>our mission</p>
+                    <a href="#footer-about" class="main-button">About Us</a>
+                </div>
+                <img class="mini-logo" src="images/mini-logo.svg" alt="">
+                <div class="mission-item">
+                    <p>Change stories</p>
+                    <a href="#footer-involved" class="main-button">Support Us</a>
+                </div>
+            </div>
+        </section>
 
-            <img src="images/dog-megaphone-small.png"
-                 alt="A dog holding a megaphone">
-        </picture>
-        <div class="news-content">
+    </main>
 
-            <h2>
-                <a href="#" class="news-title">Latest<br>News</a>
-            </h2>
-
-            <a href="#" class="news-link volunteer">Volunteer</a>
-
-            <a href="#" class="news-link workshops">Workshops</a>
-
-        </div>
-    </div>
-
-    <div class="happy-tales" id="happy-tales">
-
-    <p>Check out our most<br>recent</p>
-
-        <div class="happy-house">
-
-            <h2>Happy Tales</h2>
-
-            <picture>
-                <source media="(min-width: 1024px)"
-                        srcset="images/happy-tales-large.jpg">
-
-                <img src="images/happy-tales-small.jpg"
-                    alt="A woman hugging her adopted dog">
-            </picture>
-
-        </div>
-
-    </div>
-
-</section>
-</main>
-    <section class="mission-section">
-
-    <h2>Together we find<br>Forever Homes</h2>
-
-    <div class="mission-grid">
-
-        <div class="mission-item">
-            <p>Learn more about<br>our mission</p>
-            <a href="#footer-about" class="main-button">About Us</a>
-        </div>
-
-        <img class="mini-logo"
-             src="images/mini-logo.svg"
-             alt="">
-
-        <div class="mission-item">
-            <p>Change stories</p>
-            <a href="#footer-involved" class="main-button">Support Us</a>
-        </div>
-
-    </div>
-
-</section>
-
- <footer class="site-footer">
-    <div class="footer-top">
-
-        <a href="index.html">
-            <img src="images/logo-black.svg"
-                 alt="Pawsitive Futures"
-                 class="footer-logo">
-        </a>
-
-        <p>Together we find Forever Homes</p>
-
-    </div>
-
-    <div class="footer-grid">
-
-        <div>
-            <h3>Explore</h3>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="adopt.html">Adopt</a></li>
-                <li><a href="index.html#happy-tales">Happy Tales</a></li>
-                <li>News &amp; Stories</li>
-            </ul>
-        </div>
-
-        <div id="footer-involved">
-            <h3>Get Involved</h3>
-            <ul>
-                <li>Volunteer</li>
-                <li>Donate</li>
-                <li>Events</li>
-                <li>Fundraising</li>
-            </ul>
-        </div>
-
-        <div id="footer-about">
-            <h3>About Us</h3>
-            <ul>
-                <li>Our Mission</li>
-                <li>Our Team</li>
-                <li>FAQs</li>
-                <li>Resources</li>
-            </ul>
-        </div>
-
-        <div>
-            <h3>Contact</h3>
-            <ul>
-                <li>Ottawa, Ontario, Canada</li>
-                <li>hello@pawsitivefutures.org</li>
-                <li>Contact Us</li>
-                <li>Find Us</li>
-            </ul>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-        <p>&copy; 2026 Pawsitive Futures. All rights reserved.</p>
-
-        <div class="social-links">
-            <a href="https://x.com/">
-                <img src="images/x.svg " alt="X">
+    <!-- The same footer structure and classes are used on every page.
+         The groups with IDs are also destinations for the links above. -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <a href="index.html">
+                <img src="images/logo-black.svg"
+                     alt="Pawsitive Futures" class="footer-logo">
             </a>
+            <p>Together we find Forever Homes</p>
+        </div>
 
-        <a href="https://www.instagram.com/">
-            <img src="images/instagram.svg" alt="Instagram">
-        </a>
+        <div class="footer-grid">
+            <div>
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="adopt.html">Adopt</a></li>
+                    <li><a href="index.html#happy-tales">Happy Tales</a></li>
+                    <li>News &amp; Stories</li>
+                </ul>
+            </div>
 
-        <a href="https://www.youtube.com/">
-            <img src="images/youtube.svg" alt="YouTube">
-        </a>
+            <div id="footer-involved">
+                <h3>Get Involved</h3>
+                <ul>
+                    <li>Volunteer</li>
+                    <li>Donate</li>
+                    <li>Events</li>
+                    <li>Fundraising</li>
+                </ul>
+            </div>
 
-    </div>
-</footer>
+            <div id="footer-about">
+                <h3>About Us</h3>
+                <ul>
+                    <li>Our Mission</li>
+                    <li>Our Team</li>
+                    <li>FAQs</li>
+                    <li>Resources</li>
+                </ul>
+            </div>
 
+            <div>
+                <h3>Contact</h3>
+                <ul>
+                    <li>Ottawa, Ontario, Canada</li>
+                    <li>hello@pawsitivefutures.org</li>
+                    <li>Contact Us</li>
+                    <li>Find Us</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SVG icons (I exported them fro Figma and imported them here)
+             keep the social media images sharp at different sizes.
+             Alt text identifies each link even without the image. -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Pawsitive Futures. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://x.com/">
+                    <img src="images/x.svg" alt="X">
+                </a>
+                <a href="https://www.instagram.com/">
+                    <img src="images/instagram.svg" alt="Instagram">
+                </a>
+                <a href="https://www.youtube.com/">
+                    <img src="images/youtube.svg" alt="YouTube">
+                </a>
+            </div>
+        </div>
+    </footer>
 </body>
-<a href="#main-content" class="skip-link visually-hidden-focusable">
-    Skip to main content
-</a>
 </html>
