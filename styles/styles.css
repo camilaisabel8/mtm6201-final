@@ -2039,3 +2039,13 @@ to adjust typography and spacing and prevent overflow. */
     }
 
 }
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-color: var(--brown);
+    color: var(--white);
+    padding: 12px 20px;
+}
