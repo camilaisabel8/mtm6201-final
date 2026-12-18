@@ -2069,3 +2069,15 @@ when a user has reduced motion enabled. */
         animation: none;
     }
 }
+
+/* After testing my website with WAVE, I noticed that some
+of my orange text had low contrast. I used a darker shade
+to improve readability and accessibility while keeping
+my original color palette for the decorative elements. */
+
+.news-link,
+.happy-tales p,
+.adoption-options h2,
+.donate-link {
+    color: #a75d3b;
+}
